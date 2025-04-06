@@ -56,11 +56,31 @@ namespace jateklepes_ellenorzo.Models
             var delta = directions[move];
             var newRow = state.PlayerPosition.Row + delta.dirRow;
             var newCol = state.PlayerPosition.Col + delta.dirCol;
-
             if (newRow < 0 || newRow >= state.Map.GetLength(0) || newCol < 0 || newCol >= state.Map.GetLength(1))
             {
                 state.Message = "Kiléptél a pályáról!";
                 return state;
+            }
+
+            var target = state.Map[newRow, newCol];
+            if (target == "x")
+            {
+                state.Exploded = true;
+                state.Map[state.PlayerPosition.Row, state.PlayerPosition.Col] = ".";
+                state.PlayerPosition.Row = newRow;
+                state.PlayerPosition.Col = newCol;
+                state.Message = "Felrobbantál!";
+                return state;
+            }
+
+            if (target == "c")
+            {
+                state.CoinsCollected++;
+                state.Message = "Coin felvéve!";
+            }
+            else
+            {
+                state.Message = "Sikeres lépés!";
             }
         }
     }
