@@ -82,6 +82,13 @@ namespace jateklepes_ellenorzo.Models
             {
                 state.Message = "Sikeres lépés!";
             }
+
+            state.Map[state.PlayerPosition.Row, state.PlayerPosition.Col] = ".";
+            state.PlayerPosition.Row = newRow;
+            state.PlayerPosition.Col = newCol;
+            state.Map[newRow, newCol] = "i";
+
+            return state;
         }
     }
 }
