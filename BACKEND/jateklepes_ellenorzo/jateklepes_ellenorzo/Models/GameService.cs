@@ -4,9 +4,9 @@ namespace jateklepes_ellenorzo.Models
 {
     public class GameService
     {
-        public GameState LoadGame(GameRequest gamereq)
+        public GameState Load(string mapTextarea)
         {
-            string[] lines = gamereq.MapTextarea.Split('\n');
+            string[] lines = mapTextarea.Split('\n');
             int rows = lines.Length;
             int cols = lines[0].Length;
             string[,] map = new string[rows, cols];
