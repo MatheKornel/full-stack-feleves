@@ -4,7 +4,7 @@ namespace jateklepes_ellenorzo.Models
 {
     public class GameService
     {
-        public GameState LoadGame([FromBody] GameRequest gamereq)
+        public GameState LoadGame(GameRequest gamereq)
         {
             string[] lines = gamereq.MapTextarea.Split('\n');
             int rows = lines.Length;
@@ -37,15 +37,30 @@ namespace jateklepes_ellenorzo.Models
             return gs;
         }
 
-        public GameState Step([FromBody] StepRequest stepreq)
+        public GameState Step(GameState state, string move)
         {
-            GameState state = stepreq.CurrentState;
-            string[] move = stepreq.Move.Split(',');
-
-            int idx = 0;
-            while (idx < move.Length)
+            var directions = new Dictionary<string, (int dirRow, int dirCol)>
             {
+                { "F", (-1, 0) },
+                { "L", (1, 0) },
+                { "J", (0, 1) },
+                { "B", (0, -1) }
+            };
 
+            if (!directions.ContainsKey(move))
+            {
+                state.Message = "Ilyet nem léphetsz!";
+                return state;
+            }
+
+            var delta = directions[move];
+            var newRow = state.PlayerPosition.Row + delta.dirRow;
+            var newCol = state.PlayerPosition.Col + delta.dirCol;
+
+            if (newRow < 0 || newRow >= state.Map.GetLength(0) || newCol < 0 || newCol >= state.Map.GetLength(1))
+            {
+                state.Message = "Kiléptél a pályáról!";
+                return state;
             }
         }
     }
