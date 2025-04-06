@@ -37,7 +37,7 @@ namespace jateklepes_ellenorzo.Models
             return gs;
         }
 
-        public GameState Step(GameState state, string move)
+        public GameState StepValidation(GameState state, string move)
         {
             var directions = new Dictionary<string, (int dirRow, int dirCol)>
             {
@@ -88,6 +88,21 @@ namespace jateklepes_ellenorzo.Models
             state.PlayerPosition.Col = newCol;
             state.Map[newRow, newCol] = "i";
 
+            return state;
+        }
+
+        public GameState StepApply(GameState state, string steps)
+        {
+            var moves = steps.Split(',');
+            foreach (var move in moves)
+            {
+                if (state.Exploded)
+                {
+                    state.Message = "Felrobbantál, GAME OVER!";
+                    break;
+                }
+                state = StepValidation(state, move.ToUpper());
+            }
             return state;
         }
     }
