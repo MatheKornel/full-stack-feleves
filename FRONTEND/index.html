@@ -15,7 +15,7 @@
             </div>
         </div>
         <div class="row">
-            <div class="col">
+            <div class="col" id="gameLoad">
                 <h4 class="title">Játéktér megadása</h4>
                 <div class="form-floating">
                     <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea"></textarea>
@@ -23,7 +23,7 @@
                 </div>
                 <br>
                 <div class="d-grid gap-2 col-6 mx-auto">
-                    <input class="btn btn-success" type="submit">
+                    <button class="btn btn-success" type="button">Betöltés</button>
                 </div>
                 <hr>
                 <p>Jelölések:</p>
@@ -45,6 +45,7 @@
                         <td>Felszedhető érme.</td>
                     </tr>
                 </table>
+                <hr>
                 <p>Példa a játéktérhez:</p>
                 <pre>
                     xx---c--
@@ -56,8 +57,17 @@
                     -xxxx---
                 </pre>
             </div>
-            <div class="col-8">
+            <div class="col-8" id="gameMap">
                 <h4 class="title">Játék</h4>
+                <table id="gameScene">
+                    
+                </table>
+                <h1 class="title" id="loadPlaceHolder">Játék betöltésre vár...</h1>
+                <div class="d-grid gap-2 col-6 mx-auto">
+                    <p>Lépés megadása:</p>
+                    <input type="text" class="form-control" placeholder="Pl.: F,J,F,J">
+                    <button class="btn btn-success" type="button">Lépek!</button>
+                </div>
             </div>
         </div>
     </div>
