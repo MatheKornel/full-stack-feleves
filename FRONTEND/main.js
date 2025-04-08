@@ -34,7 +34,7 @@ document.getElementById('stepBtn').addEventListener('click', async() => {
 
 function paintGameMap(state)
 {
-    document.getElementById('loadPlaceHolder').value = ''
+    document.getElementById('loadPlaceHolder').style.display = 'none'
     let table = document.getElementById('gameScene')
     table.innerHTML = ''
     let map = state.map
@@ -44,18 +44,34 @@ function paintGameMap(state)
 
         for (let col = 0; col < map[row].length; col++) {
             let td = document.createElement('td')
-            td.classList.add('scenetd')
+            //td.classList.add('scenetd')
             if (map[row][col] == '-') {
-                td.classList.add('canstep')
+                let image = document.createElement('img')
+                image.classList.add('cells')
+                image.src = '/FRONTEND/images/grass.png'
+                td.appendChild(image)
+                //td.classList.add('canstep')
             }
             else if (map[row][col] == 'x') {
-                td.classList.add('trap')
+                let image = document.createElement('img')
+                image.classList.add('cells')
+                image.src = '/FRONTEND/images/bomb.png'
+                td.appendChild(image)
+                //td.classList.add('trap')
             }
             else if (map[row][col] == 'i') {
-                td.classList.add('character')
+                let image = document.createElement('img')
+                image.classList.add('cells')
+                image.src = '/FRONTEND/images/character.png'
+                td.appendChild(image)
+                //td.classList.add('character')
             }
             else if (map[row][col] == 'c') {
-                td.classList.add('coin')
+                let image = document.createElement('img')
+                image.classList.add('cells')
+                image.src = '/FRONTEND/images/coin.png'
+                td.appendChild(image)
+                //td.classList.add('coin')
             }
             tr.appendChild(td)
         }
