@@ -9,16 +9,18 @@ namespace jateklepes_ellenorzo.Models
             string[] lines = mapTextarea.Split('\n');
             int rows = lines.Length;
             int cols = lines[0].Length;
-            string[,] map = new string[rows, cols];
+            var map = new List<List<string>>();
             Position pos = null;
 
             for (int i = 0; i < rows; i++)
             {
                 string line = lines[i];
+                List<string> row = new List<string>();
                 for (int j = 0; j < cols; j++)
                 {
-                    map[i, j] = line[j].ToString();
-                    if (map[i, j] == "i")
+                    string cell = line[j].ToString();
+                    row.Add(cell);
+                    if (cell == "i")
                     {
                         pos = new Position { Row = i, Col = j };
                     }
@@ -56,17 +58,17 @@ namespace jateklepes_ellenorzo.Models
             var delta = directions[move];
             var newRow = state.PlayerPosition.Row + delta.dirRow;
             var newCol = state.PlayerPosition.Col + delta.dirCol;
-            if (newRow < 0 || newRow >= state.Map.GetLength(0) || newCol < 0 || newCol >= state.Map.GetLength(1))
+            if (newRow < 0 || newRow >= state.Map.Count || newCol < 0 || newCol >= state.Map[0].Count)
             {
                 state.Message = "Kiléptél a pályáról!";
                 return state;
             }
 
-            var target = state.Map[newRow, newCol];
+            var target = state.Map[newRow][newCol];
             if (target == "x")
             {
                 state.Exploded = true;
-                state.Map[state.PlayerPosition.Row, state.PlayerPosition.Col] = ".";
+                state.Map[state.PlayerPosition.Row][state.PlayerPosition.Col] = ".";
                 state.PlayerPosition.Row = newRow;
                 state.PlayerPosition.Col = newCol;
                 state.Message = "Felrobbantál!";
@@ -83,10 +85,10 @@ namespace jateklepes_ellenorzo.Models
                 state.Message = "Sikeres lépés!";
             }
 
-            state.Map[state.PlayerPosition.Row, state.PlayerPosition.Col] = ".";
+            state.Map[state.PlayerPosition.Row][state.PlayerPosition.Col] = ".";
             state.PlayerPosition.Row = newRow;
             state.PlayerPosition.Col = newCol;
-            state.Map[newRow, newCol] = "i";
+            state.Map[newRow][newCol] = "i";
 
             return state;
         }

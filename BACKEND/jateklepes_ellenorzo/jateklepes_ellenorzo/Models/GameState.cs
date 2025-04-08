@@ -2,7 +2,7 @@
 {
     public class GameState
     {
-        public string[,] Map { get; set; }
+        public List<List<string>> Map { get; set; }
         public Position PlayerPosition { get; set; }
         public int CoinsCollected { get; set; }
         public bool Exploded { get; set; }

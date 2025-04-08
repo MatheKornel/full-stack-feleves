@@ -44,9 +44,19 @@ function paintGameMap(state)
             let td = document.createElement('td')
             td.classList.add('.scenetd')
             if (mapTextarea[row,col] == '-') {
-                
+                td.classList.add('.canstep')
             }
-
+            else if (mapTextarea[row,col] == 'x') {
+                td.classList.add('.trap')
+            }
+            else if (mapTextarea[row,col] == 'i') {
+                td.classList.add('.character')
+            }
+            else if (mapTextarea[row,col] == 'c') {
+                td.classList.add('.coin')
+            }
+            tr.appendChild(td)
         }
+        table.appendChild(tr)
     }
 }
