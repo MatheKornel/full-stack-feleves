@@ -31,7 +31,22 @@ document.getElementById('stepBtn').addEventListener('click', async() => {
     paintGameMap(gameState)
 })
 
-function paintGameMap()
+function paintGameMap(state)
 {
+    document.getElementById('loadPlaceHolder').value = ''
+    let table = document.getElementById('gameScene')
+    table.innerHTML = ''
 
+    for (let row = 0; row < state.mapTextarea.length; row++) {
+        let tr = document.createElement('tr')
+
+        for (let col = 0; col < mapTextarea[row].length; col++) {
+            let td = document.createElement('td')
+            td.classList.add('.scenetd')
+            if (mapTextarea[row,col] == '-') {
+                
+            }
+
+        }
+    }
 }
