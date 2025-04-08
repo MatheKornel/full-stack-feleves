@@ -18,9 +18,9 @@ namespace jateklepes_ellenorzo.Models
                 List<string> row = new List<string>();
                 for (int j = 0; j < cols; j++)
                 {
-                    string cell = line[j].ToString();
-                    row.Add(cell);
-                    if (cell == "i")
+                    string col = line[j].ToString();
+                    row.Add(col);
+                    if (col == "i")
                     {
                         pos = new Position { Row = i, Col = j };
                     }

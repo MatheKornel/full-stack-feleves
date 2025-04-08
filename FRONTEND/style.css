@@ -41,18 +41,6 @@ body{
     width: 60px;
 }
 
-.canstep{
-    background-color: rgb(53, 53, 198);
-}
-
-.trap{
-    background-color: rgb(43, 43, 43);
-}
-
-.character{
-    background-color: orange;
-}
-
-.coin{
-    background-color: yellow;
+.nuke{
+    width: 700px;
 }

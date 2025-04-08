@@ -12,7 +12,6 @@ document.getElementById('loadGame').addEventListener('click', async () => {
     gameState = await response.json()
     paintGameMap(gameState)
 })
-//console.log(gameState.map)
 
 document.getElementById('stepBtn').addEventListener('click', async() => {
     if(!gameState) return;
@@ -23,8 +22,8 @@ document.getElementById('stepBtn').addEventListener('click', async() => {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
-            state: gameState,
-            moves: moveInput
+            CurrentState: gameState,
+            Move: moveInput
         })
     })
 
@@ -38,43 +37,53 @@ function paintGameMap(state)
     let table = document.getElementById('gameScene')
     table.innerHTML = ''
     let map = state.map
-
-    for (let row = 0; row < map.length; row++) {
-        let tr = document.createElement('tr')
-
-        for (let col = 0; col < map[row].length; col++) {
-            let td = document.createElement('td')
-            //td.classList.add('scenetd')
-            if (map[row][col] == '-') {
-                let image = document.createElement('img')
-                image.classList.add('cells')
-                image.src = '/FRONTEND/images/grass.png'
-                td.appendChild(image)
-                //td.classList.add('canstep')
-            }
-            else if (map[row][col] == 'x') {
-                let image = document.createElement('img')
-                image.classList.add('cells')
-                image.src = '/FRONTEND/images/bomb.png'
-                td.appendChild(image)
-                //td.classList.add('trap')
-            }
-            else if (map[row][col] == 'i') {
-                let image = document.createElement('img')
-                image.classList.add('cells')
-                image.src = '/FRONTEND/images/character.png'
-                td.appendChild(image)
-                //td.classList.add('character')
-            }
-            else if (map[row][col] == 'c') {
-                let image = document.createElement('img')
-                image.classList.add('cells')
-                image.src = '/FRONTEND/images/coin.png'
-                td.appendChild(image)
-                //td.classList.add('coin')
-            }
-            tr.appendChild(td)
-        }
-        table.appendChild(tr)
+    if (state.exploded) {
+        let nuke = document.createElement('img')
+        nuke.classList.add('nuke')
+        nuke.src = '/FRONTEND/images/nuke.png'
+        table.appendChild(nuke)
     }
+    else
+    {
+        for (let row = 0; row < map.length; row++) {
+            let tr = document.createElement('tr')
+    
+            for (let col = 0; col < map[row].length; col++) {
+                let td = document.createElement('td')
+                if (map[row][col] == '-') {
+                    let image = document.createElement('img')
+                    image.classList.add('cells')
+                    image.src = '/FRONTEND/images/grass.png'
+                    td.appendChild(image)
+                }
+                else if (map[row][col] == 'x') {
+                    let image = document.createElement('img')
+                    image.classList.add('cells')
+                    image.src = '/FRONTEND/images/bomb.png'
+                    td.appendChild(image)
+                }
+                else if (map[row][col] == 'i') {
+                    let image = document.createElement('img')
+                    image.classList.add('cells')
+                    image.src = '/FRONTEND/images/character.png'
+                    td.appendChild(image)
+                }
+                else if (map[row][col] == 'c') {
+                    let image = document.createElement('img')
+                    image.classList.add('cells')
+                    image.src = '/FRONTEND/images/coin.png'
+                    td.appendChild(image)
+                }
+                else if (map[row][col] == '.') {
+                    let image = document.createElement('img')
+                    image.classList.add('cells')
+                    image.src = '/FRONTEND/images/dirt.png'
+                    td.appendChild(image)
+                }
+                tr.appendChild(td)
+            }
+            table.appendChild(tr)
+        }
+    }
+    
 }
