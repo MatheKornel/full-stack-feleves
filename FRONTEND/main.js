@@ -9,9 +9,10 @@ document.getElementById('loadGame').addEventListener('click', async () => {
         body: JSON.stringify(mapTextarea)
     })
 
-    gameState = await response.json
+    gameState = await response.json()
     paintGameMap(gameState)
 })
+//console.log(gameState.map)
 
 document.getElementById('stepBtn').addEventListener('click', async() => {
     if(!gameState) return;
@@ -27,7 +28,7 @@ document.getElementById('stepBtn').addEventListener('click', async() => {
         })
     })
 
-    gameState = await response.json
+    gameState = await response.json()
     paintGameMap(gameState)
 })
 
@@ -36,24 +37,25 @@ function paintGameMap(state)
     document.getElementById('loadPlaceHolder').value = ''
     let table = document.getElementById('gameScene')
     table.innerHTML = ''
+    let map = state.map
 
-    for (let row = 0; row < state.mapTextarea.length; row++) {
+    for (let row = 0; row < map.length; row++) {
         let tr = document.createElement('tr')
 
-        for (let col = 0; col < mapTextarea[row].length; col++) {
+        for (let col = 0; col < map[row].length; col++) {
             let td = document.createElement('td')
-            td.classList.add('.scenetd')
-            if (mapTextarea[row,col] == '-') {
-                td.classList.add('.canstep')
+            td.classList.add('scenetd')
+            if (map[row][col] == '-') {
+                td.classList.add('canstep')
             }
-            else if (mapTextarea[row,col] == 'x') {
-                td.classList.add('.trap')
+            else if (map[row][col] == 'x') {
+                td.classList.add('trap')
             }
-            else if (mapTextarea[row,col] == 'i') {
-                td.classList.add('.character')
+            else if (map[row][col] == 'i') {
+                td.classList.add('character')
             }
-            else if (mapTextarea[row,col] == 'c') {
-                td.classList.add('.coin')
+            else if (map[row][col] == 'c') {
+                td.classList.add('coin')
             }
             tr.appendChild(td)
         }

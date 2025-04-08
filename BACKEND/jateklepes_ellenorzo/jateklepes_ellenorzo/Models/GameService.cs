@@ -25,6 +25,7 @@ namespace jateklepes_ellenorzo.Models
                         pos = new Position { Row = i, Col = j };
                     }
                 }
+                map.Add(row);
             }
 
             GameState gs = new GameState
