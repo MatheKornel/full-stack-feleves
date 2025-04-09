@@ -10,6 +10,7 @@ namespace jateklepes_ellenorzo.Models
             int rows = lines.Length;
             int cols = lines[0].Length;
             var map = new List<List<string>>();
+            int coins = 0;
             Position pos = null;
 
             for (int i = 0; i < rows; i++)
@@ -24,6 +25,10 @@ namespace jateklepes_ellenorzo.Models
                     {
                         pos = new Position { Row = i, Col = j };
                     }
+                    if (col == "c")
+                    {
+                        coins++;
+                    }
                 }
                 map.Add(row);
             }
@@ -34,7 +39,9 @@ namespace jateklepes_ellenorzo.Models
                 PlayerPosition = pos,
                 CoinsCollected = 0,
                 Exploded = false,
-                Message = "Kezdődjön a játék!"
+                Message = "Kezdődjön a játék!",
+                CoinsCount = coins,
+                Win = false
             };
 
             return gs;
@@ -72,7 +79,7 @@ namespace jateklepes_ellenorzo.Models
                 state.Map[state.PlayerPosition.Row][state.PlayerPosition.Col] = ".";
                 state.PlayerPosition.Row = newRow;
                 state.PlayerPosition.Col = newCol;
-                state.Message = "Felrobbantál!";
+                state.Message = "Felrobbantál, GAME OVER!";
                 return state;
             }
 
@@ -84,6 +91,12 @@ namespace jateklepes_ellenorzo.Models
             else
             {
                 state.Message = "Sikeres lépés!";
+            }
+
+            if (state.CoinsCollected == state.CoinsCount)
+            {
+                state.Win = true;
+                state.Message = "GRATULÁLOK NYERTÉL!";
             }
 
             state.Map[state.PlayerPosition.Row][state.PlayerPosition.Col] = ".";
@@ -101,7 +114,10 @@ namespace jateklepes_ellenorzo.Models
             {
                 if (state.Exploded)
                 {
-                    state.Message = "Felrobbantál, GAME OVER!";
+                    break;
+                }
+                else if (state.Win)
+                {
                     break;
                 }
                 state = StepValidation(state, move.ToUpper());

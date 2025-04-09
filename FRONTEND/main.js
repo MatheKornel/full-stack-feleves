@@ -42,6 +42,13 @@ function paintGameMap(state)
         nuke.classList.add('nuke')
         nuke.src = '/FRONTEND/images/nuke.png'
         table.appendChild(nuke)
+        document.getElementById('coins').innerHTML = 'Coinok: ' + state.coinsCollected
+        document.getElementById('message').innerHTML = 'Üzenet: ' + state.message
+    }
+    else if(state.win)
+    {
+        document.getElementById('coins').innerHTML = 'Coinok: ' + state.coinsCollected
+        document.getElementById('message').innerHTML = 'Üzenet: ' + state.message
     }
     else
     {
@@ -50,16 +57,10 @@ function paintGameMap(state)
     
             for (let col = 0; col < map[row].length; col++) {
                 let td = document.createElement('td')
-                if (map[row][col] == '-') {
+                if (map[row][col] == '-' || map[row][col] == 'x') {
                     let image = document.createElement('img')
                     image.classList.add('cells')
                     image.src = '/FRONTEND/images/grass.png'
-                    td.appendChild(image)
-                }
-                else if (map[row][col] == 'x') {
-                    let image = document.createElement('img')
-                    image.classList.add('cells')
-                    image.src = '/FRONTEND/images/bomb.png'
                     td.appendChild(image)
                 }
                 else if (map[row][col] == 'i') {
@@ -84,6 +85,7 @@ function paintGameMap(state)
             }
             table.appendChild(tr)
         }
+        document.getElementById('coins').innerHTML = 'Coinok: ' + state.coinsCollected
+        document.getElementById('message').innerHTML = 'Üzenet: ' + state.message
     }
-    
 }
