@@ -3,6 +3,11 @@ let gameState = null
 document.getElementById('loadGame').addEventListener('click', async () => {
     const mapTextarea = document.getElementById('floatingTextarea').value
     
+    if (!isValidInput(mapTextarea)) {
+        alert('Hibás pályaformátum!')
+        return
+    }
+
     const response = await fetch('http://localhost:5271/api/game/load', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
@@ -31,6 +36,39 @@ document.getElementById('stepBtn').addEventListener('click', async() => {
     paintGameMap(gameState)
 })
 
+function isValidInput(maptxt)
+{
+    let lines = maptxt.split('\n')
+    let check = lines[0].length
+    let c_count = 0
+    let i_count = 0
+
+    for (let i = 0; i < lines.length; i++) {
+        if(lines[i].length != check){
+            return false
+        }
+        else
+        {
+            let row = lines[i]
+            for (let j = 0; j < row.length; j++) {
+                if (row[j] != 'x' && row[j] != '-' && row[j] != 'c' && row[j] != 'i') {
+                    return false
+                }
+                if (row[j] == 'i') {
+                    i_count++
+                }
+                if (row[j] == 'c') {
+                    c_count++
+                }
+            }
+        }
+    }
+    if (i_count != 1 || c_count == 0) {
+        return false
+    }
+    return true
+}
+
 function paintGameMap(state)
 {
     document.getElementById('loadPlaceHolder').style.display = 'none'
@@ -38,8 +76,9 @@ function paintGameMap(state)
     table.innerHTML = ''
     let map = state.map
     if (state.exploded) {
+        let row_count = state.map[0].length
         let nuke = document.createElement('img')
-        nuke.classList.add('nuke')
+        nuke.style.width = 60 * row_count + 'px'
         nuke.src = '/FRONTEND/images/nuke.png'
         table.appendChild(nuke)
         document.getElementById('coins').innerHTML = 'Coinok: ' + state.coinsCollected

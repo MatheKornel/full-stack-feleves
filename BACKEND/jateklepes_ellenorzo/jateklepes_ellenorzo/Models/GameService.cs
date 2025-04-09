@@ -110,17 +110,11 @@ namespace jateklepes_ellenorzo.Models
         public GameState StepApply(GameState state, string steps)
         {
             var moves = steps.Split(',');
-            foreach (var move in moves)
+            int i = 0;
+            while (!state.Exploded && !state.Win && i < moves.Length)
             {
-                if (state.Exploded)
-                {
-                    break;
-                }
-                else if (state.Win)
-                {
-                    break;
-                }
-                state = StepValidation(state, move.ToUpper());
+                state = StepValidation(state, moves[i].ToUpper());
+                i++;
             }
             return state;
         }
