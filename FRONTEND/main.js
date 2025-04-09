@@ -20,20 +20,23 @@ document.getElementById('loadGame').addEventListener('click', async () => {
 
 document.getElementById('stepBtn').addEventListener('click', async() => {
     if(!gameState) return;
-
-    const moveInput = document.getElementById('moves').value
+    
+    const moveInput = document.getElementById('moves')
 
     const response = await fetch('http://localhost:5271/api/game/step', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
             CurrentState: gameState,
-            Move: moveInput
+            Move: moveInput.value
         })
     })
 
     gameState = await response.json()
     paintGameMap(gameState)
+
+    moveInput.value = ''
+    moveInput.focus()
 })
 
 function isValidInput(maptxt)
@@ -75,8 +78,9 @@ function paintGameMap(state)
     let table = document.getElementById('gameScene')
     table.innerHTML = ''
     let map = state.map
+    let row_count = state.map[0].length
+
     if (state.exploded) {
-        let row_count = state.map[0].length
         let nuke = document.createElement('img')
         nuke.style.width = 60 * row_count + 'px'
         nuke.src = '/FRONTEND/images/nuke.png'
@@ -84,13 +88,15 @@ function paintGameMap(state)
         document.getElementById('coins').innerHTML = 'Coinok: ' + state.coinsCollected
         document.getElementById('message').innerHTML = 'Üzenet: ' + state.message
     }
-    else if(state.win)
-    {
+    else if(state.win){
+        let win = document.createElement('img')
+        win.style.width = 60 * row_count + 'px'
+        win.src = '/FRONTEND/images/win.jpg'
+        table.appendChild(win)
         document.getElementById('coins').innerHTML = 'Coinok: ' + state.coinsCollected
         document.getElementById('message').innerHTML = 'Üzenet: ' + state.message
     }
-    else
-    {
+    else{
         for (let row = 0; row < map.length; row++) {
             let tr = document.createElement('tr')
     
