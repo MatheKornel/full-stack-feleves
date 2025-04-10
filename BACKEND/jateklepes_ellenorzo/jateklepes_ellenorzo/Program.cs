@@ -26,11 +26,5 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-//app.UseCors(x => x
-//    .AllowCredentials()
-//    .AllowAnyMethod()
-//    .AllowAnyHeader()
-//    .WithOrigins("http://localhost:5500"));
-
 
 app.Run();

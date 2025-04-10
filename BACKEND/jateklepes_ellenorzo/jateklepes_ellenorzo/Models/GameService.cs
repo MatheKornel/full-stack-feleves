@@ -4,6 +4,7 @@ namespace jateklepes_ellenorzo.Models
 {
     public class GameService
     {
+        //Megkapott textarea kétdimenziós listává alakítása
         public GameState Load(string mapTextarea)
         {
             string[] lines = mapTextarea.Split('\n');
@@ -47,6 +48,7 @@ namespace jateklepes_ellenorzo.Models
             return gs;
         }
 
+        //Lépések ellenőrzése
         public GameState StepValidation(GameState state, string move)
         {
             var directions = new Dictionary<string, (int dirRow, int dirCol)>

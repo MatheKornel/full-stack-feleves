@@ -1,5 +1,6 @@
 let gameState = null
 
+//Játéktér betöltéséért felelő POST api metódus -> elküldi a textarea tartalmát a backendnek, ha az megfelelő
 document.getElementById('loadGame').addEventListener('click', async () => {
     const mapTextarea = document.getElementById('floatingTextarea').value
     
@@ -18,6 +19,8 @@ document.getElementById('loadGame').addEventListener('click', async () => {
     paintGameMap(gameState)
 })
 
+
+//Lépésért felelő POST api metódus -> elküldi az input mező értékét a backendnek, ha a játéktér nem üres
 document.getElementById('stepBtn').addEventListener('click', async() => {
     if(!gameState) return;
     
@@ -39,6 +42,9 @@ document.getElementById('stepBtn').addEventListener('click', async() => {
     moveInput.focus()
 })
 
+
+//A bemeneti játéktér (textarea) vizsgálata -> egyenlőek-e a sorok, illetve megfelelő karakterek vannak-e benne megfelelő mennyiségben
+//Ha nem felel meg a kritériumoknak, nem lesz elküldve a backendnek
 function isValidInput(maptxt)
 {
     let lines = maptxt.split('\n')
@@ -72,6 +78,8 @@ function isValidInput(maptxt)
     return true
 }
 
+
+//Maga a játéktér kirajzolása táblázatba, képekkel, illetve a statok megjelenítése
 function paintGameMap(state)
 {
     document.getElementById('loadPlaceHolder').style.display = 'none'
