@@ -27,6 +27,9 @@ body{
 #gameScene{
     margin-left: auto;
     margin-right: auto;
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
 }
 
 .scenetd, .scenetr{
@@ -39,4 +42,8 @@ body{
 
 .cells{
     width: 60px;
+}
+
+#buttons{
+    text-align: center;
 }

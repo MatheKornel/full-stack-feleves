@@ -1,7 +1,14 @@
 let gameState = null
 
+//Alap pálya gyors betöltése a textarea-ba
+function defLoad()
+{
+    const mapTextarea = document.getElementById('floatingTextarea')
+    mapTextarea.value = 'xx---c--\n----x---\nxx--x---\n---cx---\n------i-\nc--xxx--\n-xxxx---'
+}
+
 //Játéktér betöltéséért felelő POST api metódus -> elküldi a textarea tartalmát a backendnek, ha az megfelelő
-document.getElementById('loadGame').addEventListener('click', async () => {
+async function load() {
     const mapTextarea = document.getElementById('floatingTextarea').value
     
     if (!isValidInput(mapTextarea)) {
@@ -17,11 +24,11 @@ document.getElementById('loadGame').addEventListener('click', async () => {
 
     gameState = await response.json()
     paintGameMap(gameState)
-})
+}
 
 
 //Lépésért felelő POST api metódus -> elküldi az input mező értékét a backendnek, ha a játéktér nem üres
-document.getElementById('stepBtn').addEventListener('click', async() => {
+async function step() {
     if(!gameState) return;
     
     const moveInput = document.getElementById('moves')
@@ -40,7 +47,7 @@ document.getElementById('stepBtn').addEventListener('click', async() => {
 
     moveInput.value = ''
     moveInput.focus()
-})
+}
 
 
 //A bemeneti játéktér (textarea) vizsgálata -> egyenlőek-e a sorok, illetve megfelelő karakterek vannak-e benne megfelelő mennyiségben
